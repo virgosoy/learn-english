@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FF8A3D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="英语启蒙">
+<title>英语启蒙 · ABC Kids</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">🐻 英语启蒙</div>
+  <div class="stars">⭐ <span id="starCount">0</span></div>
+  <button class="gear" id="openSettings" aria-label="设置">⚙️</button>
+</header>
+
+<main id="app">
+
+  <!-- 看和听 -->
+  <section id="view-learn" class="view active">
+    <div class="theme-chips" id="learnThemes"></div>
+    <div class="card">
+      <div class="bigemoji" id="learnEmoji">🐶</div>
+      <div class="word" id="learnWord">dog</div>
+      <div class="zh" id="learnZh">狗</div>
+      <button class="btn-sound" id="learnSpeak">🔊 听一听</button>
+    </div>
+    <div class="nav-row">
+      <button class="navbtn" id="learnPrev">◀</button>
+      <button class="navbtn" id="learnNext">▶</button>
+    </div>
+    <button class="btn-big" id="learnAutoplay" style="margin-top:14px; background:#4A9EF5;">▶️ 自动播放</button>
+  </section>
+
+  <!-- 找一找 -->
+  <section id="view-find" class="view">
+    <div class="theme-chips" id="findThemes"></div>
+    <div class="prompt" id="findPrompt">选好主题，点「开始游戏」👇</div>
+    <button class="btn-big" id="findStart">🎮 开始游戏</button>
+    <div class="grid" id="findGrid"></div>
+    <div class="scoreline">本轮 ⭐ <span id="findScore">0</span></div>
+  </section>
+
+  <!-- 跟着说 -->
+  <section id="view-speak" class="view">
+    <div class="theme-chips" id="speakThemes"></div>
+    <div class="card">
+      <div class="bigemoji" id="speakEmoji">🐶</div>
+      <div class="sentence" id="speakSentence">This is a dog. Woof woof!</div>
+      <div class="zh" id="speakZh">这是一只狗。汪汪！</div>
+      <div class="speak-btns">
+        <button id="speakPlay">🔊 听</button>
+        <button id="speakRecord">🎤 录</button>
+        <button id="speakPlayback" disabled>▶️ 回放</button>
+      </div>
+      <div class="record-hint" id="speakHint">先按「听」，再按「录」跟着说</div>
+      <audio id="speakAudio" style="display:none"></audio>
+    </div>
+    <div class="nav-row">
+      <button class="navbtn" id="speakPrev">◀</button>
+      <button class="navbtn" id="speakNext">▶</button>
+    </div>
+  </section>
+
+  <!-- AI 爸妈助手 -->
+  <section id="view-ai" class="view">
+    <div class="ai-intro">给爸妈的陪玩助手（首次使用请先在 ⚙️ 设置里填 DeepSeek Key）</div>
+    <div class="ai-theme">主题：
+      <select id="aiTheme"></select>
+    </div>
+    <div class="ai-actions">
+      <button class="ai-btn" data-act="sentence">📝 情境句</button>
+      <button class="ai-btn" data-act="dialog">💬 亲子对话</button>
+      <button class="ai-btn" data-act="story">🌙 睡前小故事</button>
+      <button class="ai-btn" data-act="question">❓ 互动提问</button>
+    </div>
+    <div class="ai-output" id="aiOutput">点上面的按钮，AI 会帮你生成陪玩内容…</div>
+    <button class="btn-big" id="aiSpeak" style="background:#FF8A3D;">🔊 朗读英文</button>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-view="learn"><span class="ticon">👀</span><span>看和听</span></button>
+  <button class="tab" data-view="find"><span class="ticon">🔍</span><span>找一找</span></button>
+  <button class="tab" data-view="speak"><span class="ticon">🎤</span><span>跟着说</span></button>
+  <button class="tab" data-view="ai"><span class="ticon">🤖</span><span>AI助手</span></button>
+</nav>
+
+<!-- 设置 -->
+<div id="settingsModal" class="modal hidden">
+  <div class="modal-box">
+    <h3>⚙️ 设置</h3>
+    <label>DeepSeek API Key</label>
+    <input id="setKey" type="password" placeholder="sk-..." autocomplete="off">
+    <div class="hint">只存在这台手机浏览器里，直连 api.deepseek.com，不上传别处。</div>
+
+    <label>发音语速</label>
+    <input id="setRate" type="range" min="0.5" max="1.2" step="0.1">
+
+    <label>英文声音</label>
+    <select id="setVoice"></select>
+
+    <button id="clearStars">🗑️ 重置星星</button>
+    <button id="closeSettings">完成</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
