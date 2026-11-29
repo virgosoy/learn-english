@@ -50,6 +50,14 @@ python -m http.server 8000
 # 打开 http://localhost:8000
 ```
 
+## 测试
+
+```bash
+node --test test/app.test.mjs
+```
+
+用 Node 内置测试跑冒烟测试：在模拟浏览器环境里加载 `app.js`，断言「顶层不抛错 + init 渲染出 6 个主题」。注意 `node --check` 只查语法、查不出「加载时运行时错误」（如变量声明顺序导致的暂时性死区），要靠它兜底。
+
 ## 目录
 
 ```
