@@ -131,11 +131,13 @@ function pickVoice(){
 function speak(text){
   try {
     if(!('speechSynthesis' in window) || !text) return;
+    if(!voices.length) voices = speechSynthesis.getVoices();
     speechSynthesis.cancel();
+    try { speechSynthesis.resume(); } catch(e){}
     const u = new SpeechSynthesisUtterance(text);
     const v = pickVoice();
     if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
-    u.rate = store.rate; u.pitch = 1.1;
+    u.rate = store.rate; u.pitch = 1; u.volume = 1;
     speechSynthesis.speak(u);
   } catch(e){ /* TTS 失败不影响其它功能 */ }
 }
