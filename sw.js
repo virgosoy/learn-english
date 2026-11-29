@@ -1,4 +1,4 @@
-const CACHE = 'abckids-v1';
+const CACHE = 'abckids-v2';
 const ASSETS = [
   './',
   './index.html',

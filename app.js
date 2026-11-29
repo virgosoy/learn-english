@@ -84,16 +84,33 @@ const THEMES = [
     ]},
 ];
 
+/* ================= 安全存储（防 iOS 隐私模式 localStorage 抛错导致整个 JS 挂掉） ================= */
+const safeStorage = (() => {
+  try {
+    const t = '__probe__';
+    localStorage.setItem(t, '1');
+    localStorage.removeItem(t);
+    return localStorage;
+  } catch (e) {
+    const mem = {};
+    return {
+      getItem: k => (k in mem ? mem[k] : null),
+      setItem: (k, v) => { mem[k] = String(v); },
+      removeItem: k => { delete mem[k]; }
+    };
+  }
+})();
+
 /* ================= 状态 ================= */
 const store = {
-  get stars(){ return parseInt(localStorage.getItem('stars')||'0',10); },
-  set stars(v){ localStorage.setItem('stars', Math.max(0, v)); },
-  get key(){ return localStorage.getItem('deepseekKey')||''; },
-  set key(v){ localStorage.setItem('deepseekKey', v); },
-  get rate(){ return parseFloat(localStorage.getItem('rate')||'0.9'); },
-  set rate(v){ localStorage.setItem('rate', v); },
-  get voice(){ return localStorage.getItem('voiceURI')||''; },
-  set voice(v){ localStorage.setItem('voiceURI', v); },
+  get stars(){ return parseInt(safeStorage.getItem('stars')||'0',10); },
+  set stars(v){ safeStorage.setItem('stars', Math.max(0, v)); },
+  get key(){ return safeStorage.getItem('deepseekKey')||''; },
+  set key(v){ safeStorage.setItem('deepseekKey', v); },
+  get rate(){ return parseFloat(safeStorage.getItem('rate')||'0.9'); },
+  set rate(v){ safeStorage.setItem('rate', v); },
+  get voice(){ return safeStorage.getItem('voiceURI')||''; },
+  set voice(v){ safeStorage.setItem('voiceURI', v); },
 };
 
 /* ================= TTS ================= */
@@ -110,13 +127,15 @@ function pickVoice(){
       || voices.find(v=>/^en/i.test(v.lang)) || null;
 }
 function speak(text){
-  if(!('speechSynthesis' in window) || !text) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const v = pickVoice();
-  if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
-  u.rate = store.rate; u.pitch = 1.1;
-  speechSynthesis.speak(u);
+  try {
+    if(!('speechSynthesis' in window) || !text) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice();
+    if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+    u.rate = store.rate; u.pitch = 1.1;
+    speechSynthesis.speak(u);
+  } catch(e){ /* TTS 失败不影响其它功能 */ }
 }
 function speakPraise(){
   const p = ['Great job!','Well done!','Super!','Awesome!','You did it!'];
@@ -143,7 +162,7 @@ document.querySelectorAll('.tab').forEach(tab=>{
     tab.classList.add('active');
     document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
     $('view-'+tab.dataset.view).classList.add('active');
-    speechSynthesis.cancel && speechSynthesis.cancel();
+    try { if('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e){}
   });
 });
 
@@ -392,4 +411,8 @@ function init(){
 
   if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 }
-document.addEventListener('DOMContentLoaded', init);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
