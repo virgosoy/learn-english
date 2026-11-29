@@ -1,5 +1,7 @@
 'use strict';
 
+const $ = id => document.getElementById(id);
+
 /* ================= 数据 ================= */
 const a = w => (/^[aeiou]/i.test(w) ? 'an' : 'a');
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -143,7 +145,6 @@ function speakPraise(){
 }
 
 /* ================= 通用 ================= */
-const $ = id => document.getElementById(id);
 function renderStars(){ $('starCount').textContent = store.stars; }
 function popStar(){
   const s = document.createElement('div');
