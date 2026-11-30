@@ -86,6 +86,36 @@ const THEMES = [
     ]},
 ];
 
+/* ================= 字母数据（自然拼读） ================= */
+const LETTERS = [
+  { u:'A', l:'a', word:'apple',      emoji:'🍎', sound:'/æ/' },
+  { u:'B', l:'b', word:'banana',     emoji:'🍌', sound:'/b/' },
+  { u:'C', l:'c', word:'cat',        emoji:'🐱', sound:'/k/' },
+  { u:'D', l:'d', word:'dog',        emoji:'🐶', sound:'/d/' },
+  { u:'E', l:'e', word:'egg',        emoji:'🥚', sound:'/e/' },
+  { u:'F', l:'f', word:'fish',       emoji:'🐟', sound:'/f/' },
+  { u:'G', l:'g', word:'grapes',     emoji:'🍇', sound:'/g/' },
+  { u:'H', l:'h', word:'horse',      emoji:'🐴', sound:'/h/' },
+  { u:'I', l:'i', word:'ink',        emoji:'🖊️', sound:'/ɪ/' },
+  { u:'J', l:'j', word:'juice',      emoji:'🧃', sound:'/dʒ/' },
+  { u:'K', l:'k', word:'kite',       emoji:'🪁', sound:'/k/' },
+  { u:'L', l:'l', word:'lion',       emoji:'🦁', sound:'/l/' },
+  { u:'M', l:'m', word:'monkey',     emoji:'🐒', sound:'/m/' },
+  { u:'N', l:'n', word:'nose',       emoji:'👃', sound:'/n/' },
+  { u:'O', l:'o', word:'orange',     emoji:'🍊', sound:'/ɒ/' },
+  { u:'P', l:'p', word:'pig',        emoji:'🐷', sound:'/p/' },
+  { u:'Q', l:'q', word:'queen',      emoji:'👑', sound:'/kw/' },
+  { u:'R', l:'r', word:'rabbit',     emoji:'🐰', sound:'/r/' },
+  { u:'S', l:'s', word:'strawberry', emoji:'🍓', sound:'/s/' },
+  { u:'T', l:'t', word:'tooth',      emoji:'🦷', sound:'/t/' },
+  { u:'U', l:'u', word:'umbrella',   emoji:'☂️', sound:'/ʌ/' },
+  { u:'V', l:'v', word:'van',        emoji:'🚐', sound:'/v/' },
+  { u:'W', l:'w', word:'watermelon', emoji:'🍉', sound:'/w/' },
+  { u:'X', l:'x', word:'fox',        emoji:'🦊', sound:'/ks/' },
+  { u:'Y', l:'y', word:'yellow',     emoji:'💛', sound:'/j/' },
+  { u:'Z', l:'z', word:'zebra',      emoji:'🦓', sound:'/z/' },
+];
+
 /* ================= 安全存储（防 iOS 隐私模式 localStorage 抛错导致整个 JS 挂掉） ================= */
 const safeStorage = (() => {
   try {
@@ -419,3 +449,6 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+/* 测试钩子：暴露数据供冒烟测试校验 */
+window.__APP__ = { THEMES, LETTERS };

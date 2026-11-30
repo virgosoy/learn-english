@@ -49,7 +49,7 @@ function loadApp() {
   const ctx = vm.createContext(sandbox);
   let threw = null;
   try { vm.runInContext(APP_SRC, ctx); } catch (e) { threw = e; }
-  return { threw, init: initCb, getEl };
+  return { threw, init: initCb, getEl, window: sandbox.window };
 }
 
 test('app.js 顶层加载不抛错（回归：$ 暂时性死区）', () => {
@@ -62,4 +62,17 @@ test('init 后渲染出 6 个主题 chips（事件绑定没中断）', () => {
   assert.ok(init, '应注册 DOMContentLoaded 处理器');
   init();
   assert.equal(getEl('learnThemes').children.length, 6);
+});
+
+test('LETTERS 有 26 项且字段完整、不重复', () => {
+  const { window } = loadApp();
+  const L = window.__APP__ && window.__APP__.LETTERS;
+  assert.ok(L, '应暴露 window.__APP__.LETTERS');
+  assert.equal(L.length, 26, '应有 26 个字母');
+  assert.equal(new Set(L.map(x => x.u)).size, 26, '大写不重复');
+  assert.equal(new Set(L.map(x => x.l)).size, 26, '小写不重复');
+  for (const x of L) {
+    assert.equal(x.l, x.u.toLowerCase(), `${x.u} 的小写应对应`);
+    assert.ok(x.word && x.emoji && x.sound, `${x.u} 应有 word/emoji/sound`);
+  }
 });
