@@ -1,6 +1,6 @@
 # 01 - 26 个字母数据
 
-Status: ready-for-agent
+Status: resolved
 
 定义 26 个字母的数据结构：大写、小写、字母名、字母音、关键词（emoji + 词）。
 

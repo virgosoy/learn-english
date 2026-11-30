@@ -1,6 +1,6 @@
 # 02 - 字母卡片视图
 
-Status: ready-for-agent
+Status: resolved
 
 新增「字母」标签页。卡片显示大写 + 小写（小写为主），点按依次念：字母名 → 字母音 → 关键词（TTS 采用 "A. Apple." 组合）。
 

@@ -1,6 +1,6 @@
 # 04 - 描红
 
-Status: ready-for-agent
+Status: resolved
 
 用 canvas 显示字母轮廓，手指跟写。属手部精细动作游戏，非正式书写教学。
 

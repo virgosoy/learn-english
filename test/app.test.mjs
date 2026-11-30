@@ -19,6 +19,8 @@ function freshEl() {
     set onclick(fn) { this._onclick = fn; },
     get onclick() { return this._onclick; },
     play() {}, select() {},
+    getContext: () => ({ clearRect() {}, fillText() {}, strokeText() {}, fill() {}, beginPath() {}, arc() {}, stroke() {} }),
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 300, height: 300 }),
   };
 }
 
@@ -92,4 +94,13 @@ test('字母找一找：开始后显示 4 个选项', () => {
   assert.ok(startBtn.onclick, 'letterFindStart 应绑定 onclick');
   startBtn.onclick();
   assert.equal(getEl('letterGrid').children.length, 4);
+});
+
+test('描红按钮已绑定且可切换显示', () => {
+  const { init, getEl } = loadApp();
+  init();
+  const btn = getEl('letterTraceBtn');
+  assert.ok(btn.onclick, 'letterTraceBtn 应绑定 onclick');
+  btn.onclick();
+  assert.equal(getEl('letterTraceBox').style.display, 'block');
 });

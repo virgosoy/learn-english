@@ -418,6 +418,7 @@ function renderLetterCard(){
   $('letterSound').textContent = L.sound;
   $('letterEmoji').textContent = L.emoji;
   $('letterWord').textContent = L.word;
+  if(traceVisible) drawLetterTrace();
 }
 function letterSpeak(){
   const L = LETTERS[letterIdx];
@@ -455,6 +456,38 @@ function letterAnswer(x, btn){
     speak(`Find the letter ${letterFindWord.u}.`);
   }
 }
+let traceVisible = false, traceDrawing = false;
+function drawLetterTrace(){
+  const c = $('letterCanvas');
+  const ctx = c.getContext('2d');
+  const L = LETTERS[letterIdx];
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.font = '220px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#eee';
+  ctx.fillText(L.u, c.width/2, c.height/2 + 8);
+  ctx.strokeStyle = '#ddd';
+  ctx.lineWidth = 3;
+  ctx.strokeText(L.u, c.width/2, c.height/2 + 8);
+}
+function toggleTrace(){
+  traceVisible = !traceVisible;
+  $('letterTraceBox').style.display = traceVisible ? 'block' : 'none';
+  if(traceVisible) drawLetterTrace();
+}
+function clearTrace(){ drawLetterTrace(); }
+function tracePoint(e){
+  const c = $('letterCanvas');
+  const ctx = c.getContext('2d');
+  const rect = c.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (c.width / rect.width);
+  const y = (e.clientY - rect.top) * (c.height / rect.height);
+  ctx.fillStyle = '#FF8A3D';
+  ctx.beginPath();
+  ctx.arc(x, y, 7, 0, Math.PI*2);
+  ctx.fill();
+}
 
 /* ================= 初始化 ================= */
 function init(){
@@ -477,6 +510,13 @@ function init(){
   $('letterPrev').onclick = ()=>{ letterIdx = (letterIdx - 1 + LETTERS.length) % LETTERS.length; renderLetterCard(); };
   $('letterNext').onclick = ()=>{ letterIdx = (letterIdx + 1) % LETTERS.length; renderLetterCard(); };
   $('letterFindStart').onclick = startLetterFind;
+  $('letterTraceBtn').onclick = toggleTrace;
+  $('letterTraceClear').onclick = clearTrace;
+  const tc = $('letterCanvas');
+  tc.addEventListener('pointerdown', e => { traceDrawing = true; tracePoint(e); });
+  tc.addEventListener('pointermove', e => { if(traceDrawing) tracePoint(e); });
+  tc.addEventListener('pointerup', () => { traceDrawing = false; });
+  tc.addEventListener('pointerleave', () => { traceDrawing = false; });
 
   $('findStart').onclick = startFind;
 

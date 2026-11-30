@@ -73,6 +73,11 @@ window.addEventListener('error', function(e){
     </div>
     <button class="btn-big" id="letterFindStart" style="margin-top:14px;">🎮 找字母</button>
     <div class="grid" id="letterGrid" style="display:none;"></div>
+    <button class="btn-big" id="letterTraceBtn" style="margin-top:14px; background:#4A9EF5;">✏️ 描红</button>
+    <div class="trace-box" id="letterTraceBox" style="display:none;">
+      <canvas id="letterCanvas" width="300" height="300"></canvas>
+      <button class="btn-big" id="letterTraceClear" style="margin-top:8px;">🧹 清除</button>
+    </div>
   </section>
 
   <!-- 找一找 -->
