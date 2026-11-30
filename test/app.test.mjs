@@ -27,6 +27,7 @@ function freshEl() {
 // 在模拟浏览器环境里执行 app.js（用 vm 隔离，不污染全局）
 function loadApp() {
   const elements = new Map();
+  const storage = {};
   const getEl = (id) => { if (!elements.has(id)) elements.set(id, freshEl()); return elements.get(id); };
   let initCb = null;
   const document = {
@@ -42,7 +43,7 @@ function loadApp() {
     document,
     window: { speechSynthesis },
     speechSynthesis,
-    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    localStorage: { getItem: k => (k in storage ? storage[k] : null), setItem: (k, v) => { storage[k] = String(v); }, removeItem: k => { delete storage[k]; } },
     navigator: {},
     SpeechSynthesisUtterance: function SpeechSynthesisUtterance() {},
     setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
@@ -103,4 +104,18 @@ test('描红按钮已绑定且可切换显示', () => {
   assert.ok(btn.onclick, 'letterTraceBtn 应绑定 onclick');
   btn.onclick();
   assert.equal(getEl('letterTraceBox').style.display, 'block');
+});
+
+test('首次加载显示引导，点「开始吧」后隐藏', () => {
+  const { init, getEl } = loadApp();
+  init();
+  assert.equal(getEl('onboardingModal').style.display, 'flex');
+  getEl('onboardingDone').onclick();
+  assert.equal(getEl('onboardingModal').style.display, 'none');
+});
+
+test('提示条：默认显示看和听的提示', () => {
+  const { init, getEl } = loadApp();
+  init();
+  assert.ok(getEl('hintText').textContent.length > 0, '默认 tab 应有提示文案');
 });

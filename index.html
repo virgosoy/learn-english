@@ -42,6 +42,10 @@ window.addEventListener('error', function(e){
 </header>
 
 <main id="app">
+  <div class="hintbar" id="hintBar" style="display:none;">
+    <span id="hintText"></span>
+    <button id="hintClose" aria-label="关闭提示">✕</button>
+  </div>
 
   <!-- 看和听 -->
   <section id="view-learn" class="view active">
@@ -152,6 +156,18 @@ window.addEventListener('error', function(e){
 
     <button id="clearStars">🗑️ 重置星星</button>
     <button id="closeSettings">完成</button>
+  </div>
+</div>
+
+<!-- 首次引导 -->
+<div id="onboardingModal" class="modal" style="display:none;">
+  <div class="modal-box">
+    <h3>👋 给家长的小指南</h3>
+    <div class="onboard-step">👀 先「看和听」：看图听音，积累听力词汇</div>
+    <div class="onboard-step">🎤 再「跟着说」：开口跟读</div>
+    <div class="onboard-step">🔤 后「字母」：听力打底后学字母音</div>
+    <div class="onboard-step">🤖「AI助手」随时帮你生成陪玩内容</div>
+    <button id="onboardingDone" class="btn-big" style="margin-top:12px;">开始吧</button>
   </div>
 </div>
 

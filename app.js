@@ -195,6 +195,7 @@ document.querySelectorAll('.tab').forEach(tab=>{
     tab.classList.add('active');
     document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
     $('view-'+tab.dataset.view).classList.add('active');
+    updateHint(tab.dataset.view);
     try { if('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e){}
   });
 });
@@ -489,6 +490,33 @@ function tracePoint(e){
   ctx.fill();
 }
 
+/* ================= 引导 ================= */
+const HINTS = {
+  learn: '👀 从这里开始：看图听音，积累听力词汇',
+  speak: '🎤 建议先玩够「看和听」再来跟读',
+  letter: '🔤 听力打底后再学字母音（自然拼读）',
+  find: '🔍 听指令找图，边玩边记',
+  ai: '🤖 给家长的陪玩助手',
+};
+let currentHintView = 'learn';
+function updateHint(view){
+  currentHintView = view;
+  const h = HINTS[view];
+  const dismissed = safeStorage.getItem('hint-dismissed-' + view) === '1';
+  if(h && !dismissed){
+    $('hintText').textContent = h;
+    $('hintBar').style.display = 'flex';
+  } else {
+    $('hintBar').style.display = 'none';
+  }
+}
+function closeHint(){
+  safeStorage.setItem('hint-dismissed-' + currentHintView, '1');
+  $('hintBar').style.display = 'none';
+}
+function showOnboarding(){ $('onboardingModal').style.display = 'flex'; }
+function hideOnboarding(){ $('onboardingModal').style.display = 'none'; }
+
 /* ================= 初始化 ================= */
 function init(){
   renderStars();
@@ -500,6 +528,11 @@ function init(){
   renderSpeakCard();
   fillAiTheme();
   loadSettingsUI();
+
+  if(safeStorage.getItem('onboarded') !== '1') showOnboarding();
+  $('onboardingDone').onclick = ()=>{ safeStorage.setItem('onboarded','1'); hideOnboarding(); };
+  updateHint('learn');
+  $('hintClose').onclick = closeHint;
 
   $('learnSpeak').onclick = learnSpeak;
   $('learnPrev').onclick = ()=>{ learnIdx=(learnIdx-1+THEMES[learnTheme].words.length)%THEMES[learnTheme].words.length; renderLearnCard(); };

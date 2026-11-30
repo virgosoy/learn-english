@@ -56,6 +56,10 @@ main{height:calc(100% - 60px); overflow-y:auto; padding:14px 14px 90px; -webkit-
 .trace-box{margin-top:12px;}
 .trace-box canvas{width:100%; height:auto; background:#fff; border-radius:16px; touch-action:none; display:block;}
 
+.hintbar{display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFF3D6; border:1px solid #FFD98A; border-radius:14px; padding:10px 14px; margin-bottom:12px; font-size:14px; color:#7a5a1a;}
+.hintbar button{border:none; background:none; font-size:16px; color:#b08a3a; cursor:pointer; padding:2px 6px;}
+.onboard-step{font-size:15px; line-height:1.7; margin:8px 0; color:#555;}
+
 .btn-sound, .btn-big, .navbtn, .ai-btn{border:none; cursor:pointer; border-radius:22px; font-weight:700; font-family:inherit;}
 .btn-sound{margin-top:16px; background:var(--primary); color:#fff; font-size:20px; padding:14px 34px; box-shadow:0 4px 0 #d9681f;}
 .btn-big{background:var(--green); color:#fff; font-size:19px; padding:14px 28px; width:100%; box-shadow:0 4px 0 #2f9c54;}

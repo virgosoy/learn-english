@@ -1,6 +1,6 @@
 # 02 - 标签页提示条
 
-Status: ready-for-agent
+Status: resolved
 
 每个 tab 顶部一句软提示（如「建议先玩够『看和听』再来」），可划掉关闭。
 
