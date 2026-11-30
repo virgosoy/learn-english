@@ -409,11 +409,27 @@ function loadSettingsUI(){
   $('setRate').value = store.rate;
 }
 
+/* ================= 字母（自然拼读） ================= */
+let letterIdx = 0;
+function renderLetterCard(){
+  const L = LETTERS[letterIdx];
+  $('letterU').textContent = L.u;
+  $('letterL').textContent = L.l;
+  $('letterSound').textContent = L.sound;
+  $('letterEmoji').textContent = L.emoji;
+  $('letterWord').textContent = L.word;
+}
+function letterSpeak(){
+  const L = LETTERS[letterIdx];
+  speak(`${L.u}. ${L.word}.`);
+}
+
 /* ================= 初始化 ================= */
 function init(){
   renderStars();
   renderChips('learnThemes', learnTheme, pickLearnTheme);
   renderLearnCard();
+  renderLetterCard();
   renderChips('findThemes', findTheme, pickFindTheme);
   renderChips('speakThemes', speakTheme, pickSpeakTheme);
   renderSpeakCard();
@@ -424,6 +440,10 @@ function init(){
   $('learnPrev').onclick = ()=>{ learnIdx=(learnIdx-1+THEMES[learnTheme].words.length)%THEMES[learnTheme].words.length; renderLearnCard(); };
   $('learnNext').onclick = ()=>{ learnIdx=(learnIdx+1)%THEMES[learnTheme].words.length; renderLearnCard(); };
   $('learnAutoplay').onclick = toggleAutoplay;
+
+  $('letterSpeak').onclick = letterSpeak;
+  $('letterPrev').onclick = ()=>{ letterIdx = (letterIdx - 1 + LETTERS.length) % LETTERS.length; renderLetterCard(); };
+  $('letterNext').onclick = ()=>{ letterIdx = (letterIdx + 1) % LETTERS.length; renderLetterCard(); };
 
   $('findStart').onclick = startFind;
 

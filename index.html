@@ -59,6 +59,20 @@ window.addEventListener('error', function(e){
     <button class="btn-big" id="learnAutoplay" style="margin-top:14px; background:#4A9EF5;">▶️ 自动播放</button>
   </section>
 
+  <!-- 字母（自然拼读） -->
+  <section id="view-letter" class="view">
+    <div class="card">
+      <div class="letters-big"><span id="letterU">A</span><span id="letterL">a</span></div>
+      <div class="letter-sound" id="letterSound">/æ/</div>
+      <div class="letter-keyword"><span class="kw-emoji" id="letterEmoji">🍎</span><span class="kw-word" id="letterWord">apple</span></div>
+      <button class="btn-sound" id="letterSpeak">🔊 听一听</button>
+    </div>
+    <div class="nav-row">
+      <button class="navbtn" id="letterPrev">◀</button>
+      <button class="navbtn" id="letterNext">▶</button>
+    </div>
+  </section>
+
   <!-- 找一找 -->
   <section id="view-find" class="view">
     <div class="theme-chips" id="findThemes"></div>
@@ -109,6 +123,7 @@ window.addEventListener('error', function(e){
 
 <nav class="tabbar">
   <button class="tab active" data-view="learn"><span class="ticon">👀</span><span>看和听</span></button>
+  <button class="tab" data-view="letter"><span class="ticon">🔤</span><span>字母</span></button>
   <button class="tab" data-view="find"><span class="ticon">🔍</span><span>找一找</span></button>
   <button class="tab" data-view="speak"><span class="ticon">🎤</span><span>跟着说</span></button>
   <button class="tab" data-view="ai"><span class="ticon">🤖</span><span>AI助手</span></button>

@@ -76,3 +76,11 @@ test('LETTERS 有 26 项且字段完整、不重复', () => {
     assert.ok(x.word && x.emoji && x.sound, `${x.u} 应有 word/emoji/sound`);
   }
 });
+
+test('init 后字母卡片渲染第一个字母 A / a / apple', () => {
+  const { init, getEl } = loadApp();
+  init();
+  assert.equal(getEl('letterU').textContent, 'A');
+  assert.equal(getEl('letterL').textContent, 'a');
+  assert.equal(getEl('letterWord').textContent, 'apple');
+});

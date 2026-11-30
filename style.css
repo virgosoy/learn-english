@@ -46,6 +46,13 @@ main{height:calc(100% - 60px); overflow-y:auto; padding:14px 14px 90px; -webkit-
 .word{font-size:40px; font-weight:800; letter-spacing:1px;}
 .zh{font-size:18px; color:var(--muted); margin-top:6px;}
 
+.letters-big{font-size:96px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:18px; line-height:1; margin-bottom:6px;}
+#letterL{font-size:60px; color:var(--primary);}
+.letter-sound{font-size:22px; color:var(--muted); margin-bottom:8px; font-family:ui-monospace, Menlo, monospace;}
+.letter-keyword{display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:6px;}
+.letter-keyword .kw-emoji{font-size:52px;}
+.letter-keyword .kw-word{font-size:34px; font-weight:700;}
+
 .btn-sound, .btn-big, .navbtn, .ai-btn{border:none; cursor:pointer; border-radius:22px; font-weight:700; font-family:inherit;}
 .btn-sound{margin-top:16px; background:var(--primary); color:#fff; font-size:20px; padding:14px 34px; box-shadow:0 4px 0 #d9681f;}
 .btn-big{background:var(--green); color:#fff; font-size:19px; padding:14px 28px; width:100%; box-shadow:0 4px 0 #2f9c54;}
