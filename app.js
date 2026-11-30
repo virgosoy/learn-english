@@ -423,6 +423,38 @@ function letterSpeak(){
   const L = LETTERS[letterIdx];
   speak(`${L.u}. ${L.word}.`);
 }
+let letterFindWord = null, letterFindChoices = [], letterFindLock = false;
+function startLetterFind(){
+  const correct = LETTERS[Math.floor(Math.random()*LETTERS.length)];
+  const others = LETTERS.filter(x=>x!==correct).sort(()=>Math.random()-0.5).slice(0,3);
+  letterFindChoices = [correct, ...others].sort(()=>Math.random()-0.5);
+  letterFindWord = correct;
+  const g = $('letterGrid');
+  g.innerHTML = '';
+  letterFindChoices.forEach(x=>{
+    const b = document.createElement('button');
+    b.className = 'choice';
+    b.textContent = x.u;
+    b.onclick = ()=>letterAnswer(x, b);
+    g.appendChild(b);
+  });
+  g.style.display = 'grid';
+  $('letterFindStart').style.display = 'none';
+  speak(`Find the letter ${correct.u}.`);
+}
+function letterAnswer(x, btn){
+  if(letterFindLock) return;
+  if(x === letterFindWord){
+    letterFindLock = true;
+    btn.classList.add('correct');
+    addStars(1); popStar(); speakPraise();
+    setTimeout(()=>{ letterFindLock=false; startLetterFind(); }, 1100);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(()=>btn.classList.remove('wrong'), 450);
+    speak(`Find the letter ${letterFindWord.u}.`);
+  }
+}
 
 /* ================= 初始化 ================= */
 function init(){
@@ -444,6 +476,7 @@ function init(){
   $('letterSpeak').onclick = letterSpeak;
   $('letterPrev').onclick = ()=>{ letterIdx = (letterIdx - 1 + LETTERS.length) % LETTERS.length; renderLetterCard(); };
   $('letterNext').onclick = ()=>{ letterIdx = (letterIdx + 1) % LETTERS.length; renderLetterCard(); };
+  $('letterFindStart').onclick = startLetterFind;
 
   $('findStart').onclick = startFind;
 

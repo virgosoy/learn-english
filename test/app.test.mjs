@@ -84,3 +84,12 @@ test('init 后字母卡片渲染第一个字母 A / a / apple', () => {
   assert.equal(getEl('letterL').textContent, 'a');
   assert.equal(getEl('letterWord').textContent, 'apple');
 });
+
+test('字母找一找：开始后显示 4 个选项', () => {
+  const { init, getEl } = loadApp();
+  init();
+  const startBtn = getEl('letterFindStart');
+  assert.ok(startBtn.onclick, 'letterFindStart 应绑定 onclick');
+  startBtn.onclick();
+  assert.equal(getEl('letterGrid').children.length, 4);
+});
